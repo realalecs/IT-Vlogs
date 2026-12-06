@@ -6,7 +6,7 @@ function App() {
 
   return (
     <div className='container'>
-        <SignUpPage></SignUpPage>
+      <SignUpPage />
     </div>
   )
 }
