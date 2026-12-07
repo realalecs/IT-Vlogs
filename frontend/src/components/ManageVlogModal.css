@@ -1,0 +1,80 @@
+.modal.vmanage {
+  width: min(100%, 860px);
+  padding: 14px 14px 24px;
+}
+
+.vmanage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 48px);
+  align-items: start;
+}
+
+.vmanage__preview {
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.vmanage__preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.vmanage__details {
+  margin: 24px 40px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+.vmanage__details > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+.vmanage__details dt {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.vmanage__details dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  word-break: break-word;
+  max-height: 6.5em;
+  overflow-y: auto;
+}
+
+.vmanage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-weight: 600;
+}
+.vmanage__delete {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  padding: 10px 48px;
+}
+.vmanage .form-msg {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .vmanage__grid {
+    grid-template-columns: 1fr;
+  }
+  .vmanage__preview {
+    margin-top: 40px;
+  }
+  .vmanage__details {
+    margin: 0;
+  }
+}

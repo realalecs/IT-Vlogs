@@ -1,0 +1,69 @@
+.modal.eprofile {
+  width: min(100%, 520px);
+}
+
+.eprofile__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.eprofile__form .btn {
+  align-self: center;
+  margin-top: 16px;
+}
+
+.eprofile__title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.eprofile__avatar {
+  position: relative;
+  align-self: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--grey);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+#eprofile-avatar:focus-visible + .eprofile__avatar {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.eprofile__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.eprofile__avatar svg {
+  width: 44px;
+  height: 44px;
+}
+.eprofile__avatar-hint {
+  position: absolute;
+  inset: auto 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px 0 8px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.eprofile__avatar:hover .eprofile__avatar-hint {
+  opacity: 1;
+}
+
+.eprofile__readonly {
+  opacity: 0.8;
+}
+.eprofile__readonly strong {
+  font-size: 0.95rem;
+  word-break: break-all;
+}

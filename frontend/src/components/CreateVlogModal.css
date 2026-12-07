@@ -1,0 +1,102 @@
+.modal.vform {
+  width: min(100%, 1180px);
+  padding: clamp(12px, 1.2vw, 20px);
+}
+
+.vform__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 80px);
+  align-items: stretch;
+}
+
+.vform__drop {
+  min-height: clamp(260px, 34vw, 560px);
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 2px transparent, var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  transition: box-shadow 0.15s;
+}
+.vform__drop.is-over {
+  box-shadow: inset 0 0 0 3px var(--white), var(--shadow-soft);
+}
+.vform__drop.has-error {
+  box-shadow: inset 0 0 0 2px var(--danger), var(--shadow-soft);
+}
+.vform__preview {
+  width: 100%;
+  max-height: 340px;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+.vform__upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--white);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  cursor: pointer;
+}
+.vform__upload:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+#vform-file:focus-visible + .vform__upload {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.vform__upload svg {
+  width: 20px;
+  height: 20px;
+}
+.vform__filename {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  word-break: break-all;
+  text-align: center;
+}
+
+.vform__fields {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vw, 18px);
+  padding: clamp(12px, 2vw, 32px) clamp(0px, 1.5vw, 24px) 16px 0;
+}
+.vform__submit {
+  align-self: center;
+  margin-top: clamp(16px, 4vw, 48px);
+  min-width: 70%;
+}
+
+.vform__progress {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+.vform__progress span {
+  display: block;
+  height: 100%;
+  background: var(--white);
+  transition: width 0.2s;
+}
+
+@media (max-width: 768px) {
+  .vform__grid {
+    grid-template-columns: 1fr;
+  }
+  .vform__drop {
+    min-height: 200px;
+    margin-top: 36px;
+  }
+  .vform__fields {
+    padding: 0;
+  }
+}

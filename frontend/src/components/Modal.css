@@ -1,0 +1,67 @@
+.modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 22, 40, 0.45);
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 40px);
+  overflow-y: auto;
+  animation: modal-fade 0.15s ease-out;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 980px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  padding: clamp(16px, 2vw, 28px);
+  outline: none;
+  animation: modal-pop 0.18s ease-out;
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.modal__close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.modal__close svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal__backdrop {
+    animation: none;
+  }
+}

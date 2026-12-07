@@ -1,0 +1,160 @@
+.home {
+  display: flex;
+  flex-direction: column;
+}
+
+.home__hero {
+  position: relative;
+  height: clamp(480px, 56vw, 1050px);
+  margin: clamp(12px, 2vw, 40px) clamp(12px, 2vw, 36px) 0;
+}
+
+/* "camera viewfinder" corners */
+.home__frame {
+  position: absolute;
+  inset: 0 0 clamp(12px, 2vw, 40px);
+  pointer-events: none;
+  --c: clamp(60px, 13vw, 230px);
+  --w: 1.5px;
+  background:
+    linear-gradient(#222, #222) top left / var(--c) var(--w),
+    linear-gradient(#222, #222) top left / var(--w) var(--c),
+    linear-gradient(#222, #222) top right / var(--c) var(--w),
+    linear-gradient(#222, #222) top right / var(--w) var(--c),
+    linear-gradient(#222, #222) bottom left / var(--c) var(--w),
+    linear-gradient(#222, #222) bottom left / var(--w) var(--c),
+    linear-gradient(#222, #222) bottom right / var(--c) var(--w),
+    linear-gradient(#222, #222) bottom right / var(--w) var(--c);
+  background-repeat: no-repeat;
+  border-radius: 24px;
+}
+
+.home__art {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.home__art--turtle {
+  left: 8%;
+  top: 2%;
+  width: 26%;
+  max-width: 500px;
+}
+.home__art--phone {
+  right: -3%;
+  top: 3%;
+  width: 37%;
+  max-width: 700px;
+}
+.home__art--characters {
+  left: 7%;
+  bottom: -4%;
+  width: 32%;
+  max-width: 620px;
+}
+
+.home__brand {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.home__logo {
+  width: clamp(110px, 13vw, 250px);
+  height: auto;
+}
+.home__wordmark {
+  font-family: var(--font-marker);
+  font-size: clamp(3rem, 9vw, 9.5rem);
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-top: clamp(8px, 1.5vw, 24px);
+}
+
+.home__band {
+  position: relative;
+  z-index: 2;
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: clamp(22px, 3.5vw, 48px) 16px;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.4vw, 2.6rem);
+  line-height: 1.3;
+}
+.home__cta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+.home__second {
+  position: relative;
+  height: clamp(380px, 42vw, 800px);
+  overflow: hidden;
+}
+.home__art--phone2 {
+  left: 8%;
+  top: 6%;
+  width: 34%;
+  transform: scaleX(-1);
+}
+.home__art--turtle2 {
+  left: 46%;
+  top: 4%;
+  width: 26%;
+  max-width: 500px;
+}
+.home__art--characters2 {
+  right: -2%;
+  bottom: -6%;
+  width: 30%;
+  max-width: 580px;
+}
+
+@media (max-width: 768px) {
+  .home__br {
+    display: none;
+  }
+  .home__hero {
+    height: 520px;
+  }
+  .home__art--turtle {
+    width: 36%;
+    left: 4%;
+  }
+  .home__art--phone {
+    width: 52%;
+    right: -12%;
+  }
+  .home__brand {
+    top: 30%;
+  }
+  .home__art--characters {
+    left: 2%;
+    width: 52%;
+  }
+  .home__second {
+    height: 340px;
+  }
+  .home__art--phone2 {
+    width: 54%;
+    left: -4%;
+  }
+  .home__art--turtle2 {
+    width: 40%;
+    left: 52%;
+  }
+  .home__art--characters2 {
+    width: 48%;
+  }
+}

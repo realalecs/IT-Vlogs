@@ -1,0 +1,59 @@
+.carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 20px);
+}
+
+.carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(220px, 26%, 380px);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 12px 6px 16px;
+  scrollbar-width: none;
+  justify-content: safe center;
+}
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.carousel__track > * {
+  scroll-snap-align: start;
+}
+
+.carousel__arrow {
+  width: 40px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: opacity 0.15s, background 0.15s;
+}
+.carousel__arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+.carousel__arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.carousel__arrow svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 480px) {
+  /* one card per view on phones, like the mobile frame */
+  .carousel__track {
+    grid-auto-columns: 100%;
+  }
+  .carousel__arrow {
+    width: 28px;
+  }
+}
